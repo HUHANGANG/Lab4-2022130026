@@ -36,7 +36,7 @@ public class L2022130026_1_Test {
      */
     @Test
     public void testRepeatingFromStart() {
-        assertEquals("0.(012)", solution.fractionToDecimal(4, 222));
+        assertEquals("0.(012)", solution.fractionToDecimal(4, 333));
     }
 
     /**
