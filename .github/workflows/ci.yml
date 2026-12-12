@@ -1,6 +1,9 @@
 name: tests
 
-on: push
+on:
+  push:
+  pull_request:
+    branches: [main]
 
 jobs:
   run_tests:
@@ -25,3 +28,16 @@ jobs:
 
       - name: Run tests with Maven
         run: mvn -B test --file pom.xml
+
+  auto_merge:
+    needs: run_tests
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge PR
+        run: gh pr merge ${{ github.event.pull_request.number }} --merge --repo ${{ github.repository }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
